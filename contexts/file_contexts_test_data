@@ -189,6 +189,7 @@
 /dev/socket                                                       socket_device
 /dev/socket/does_not_exist                                        socket_device
 /dev/socket/adbd                                                  adbd_socket
+/dev/socket/adblockd                                             adblockd_socket
 /dev/socket/aconfigd_mainline                                     aconfigd_mainline_socket
 /dev/socket/aconfigd_system                                       aconfigd_socket
 /dev/socket/dnsproxyd                                             dnsproxyd_socket
@@ -365,6 +366,7 @@
 /system/bin/netutils-wrapper-1.0                                  netutils_wrapper_exec
 /system/bin/vold                                                  vold_exec
 /system/bin/netd                                                  netd_exec
+/system/bin/adblockd                                             adblockd_exec
 /system/bin/audioserver                                           audioserver_exec
 /system/bin/mediadrmserver                                        mediadrmserver_exec
 /system/bin/mediaserver                                           mediaserver_exec
@@ -1058,6 +1060,8 @@
 /data/misc/media/test                                             media_data_file
 /data/misc/net                                                    net_data_file
 /data/misc/net/test                                               net_data_file
+/data/misc/adblock                                              adblockd_data_file
+/data/misc/adblock/test                                         adblockd_data_file
 /data/misc/network_watchlist                                      network_watchlist_data_file
 /data/misc/network_watchlist/test                                 network_watchlist_data_file
 /data/misc/telephonyconfig                                        radio_data_file

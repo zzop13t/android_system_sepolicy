@@ -1921,3 +1921,15 @@ set_prop(system_server, thermal_profile_prop)
 # wrapfd device node and the wrapfds.
 neverallowxperm system_server wrapfd_device:chr_file ioctl ~{ WRAPFD_DEV_IOC_WRAP };
 neverallowxperm system_server system_server_wrapfd:anon_inode ioctl ~{ dma_buf_ioctls wrapfd_ioctls };
+
+# Ad blocking: the system service owns the rule snapshots and the control
+# channel, and asks netd to install the filter chain.
+allow system_server adblockd_data_file:dir create_dir_perms;
+allow system_server adblockd_data_file:file create_file_perms;
+allow system_server adblockd_socket:sock_file write;
+allow system_server adblockd_socket:unix_stream_socket connectto;
+add_service(system_server, adblock_service)
+
+# Peer check when the system service connects to the ad-blocking daemon's
+# control socket; the socket file rule alone is not enough.
+allow system_server adblockd:unix_stream_socket connectto;

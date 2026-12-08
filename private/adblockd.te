@@ -1,0 +1,63 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+type adblockd, domain;
+typeattribute adblockd coredomain;
+
+type adblockd_exec, system_file_type, exec_type, file_type;
+
+init_daemon_domain(adblockd)
+
+# The daemon binds nfnetlink queues and reads packets from them.
+allow adblockd self:netlink_netfilter_socket create_socket_perms_no_ioctl;
+
+# Synthesized DNS replies are sent from a UDP socket bound to the resolver's
+# address (IP_FREEBIND), which needs the privileged DNS port as well.
+allow adblockd self:udp_socket create_socket_perms;
+allow adblockd self:udp_socket name_bind;
+
+allow adblockd self:global_capability_class_set { net_admin net_raw net_bind_service };
+
+# Rule snapshots and daemon state.
+allow adblockd adblockd_data_file:dir rw_dir_perms;
+allow adblockd adblockd_data_file:file create_file_perms;
+
+# Control socket created by init and handed over as an fd, plus the fallback
+# socket the daemon creates itself for local builds.
+allow adblockd adblockd_socket:sock_file write;
+allow adblockd adblockd_socket:unix_stream_socket { listen accept read write };
+allow adblockd self:unix_stream_socket create_socket_perms;
+allow adblockd adblockd_data_file:sock_file create_file_perms;
+
+# Netlink sockets are opened on the daemon's own netlink socket.
+allow adblockd self:netlink_socket create_socket_perms_no_ioctl;
+
+# Never allow the daemon to write to the system partitions or to arbitrary
+# application data: its only writable state is /data/misc/adblock.
+neverallow adblockd { system_file_type app_data_file_type }:dir_file_class_set write;
+neverallow adblockd system_file_type:file write;
+
+# The synthesized DNS reply is sent from a socket bound to the resolver's
+# source port (53). Without this the kernel refuses name_bind and every reply
+# injection fails, which silently disables DNS-level blocking.
+allow adblockd port:udp_socket name_bind;
+
+# The reply must appear to come from the resolver, so the source address is a
+# non-local node. This is the second half of the freebind injection path; the
+# port half is name_bind above.
+allow adblockd node:udp_socket node_bind;
+
+# Synthesized DNS replies are built and sent on a raw socket, which avoids the
+# freebind route lookup failure (ENETUNREACH) seen with bound source addresses.
+allow adblockd self:rawip_socket create_socket_perms;

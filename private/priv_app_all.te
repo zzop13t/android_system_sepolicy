@@ -309,3 +309,6 @@ neverallowxperm priv_app_all domain:netlink_route_socket nlmsg RTM_GETLINK;
 neverallow priv_app_all pcc_data_file:file { open write append create rename setattr unlink };
 neverallow priv_app_all pcc_data_file:dir *;
 
+
+# Settings reads the ad blocking status and configures it.
+allow priv_app_all adblock_service:service_manager find;

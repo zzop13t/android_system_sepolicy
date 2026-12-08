@@ -313,6 +313,7 @@ var (
 		"color_display":                                                        EXCEPTION_NO_FUZZER,
 		"netd_listener":                                                        EXCEPTION_NO_FUZZER,
 		"network_watchlist":                                                    EXCEPTION_NO_FUZZER,
+		"adblock":                                                          EXCEPTION_NO_FUZZER,
 		"DockObserver":                                                         EXCEPTION_NO_FUZZER,
 		"dreams":                                                               EXCEPTION_NO_FUZZER,
 		"drm.drmManager":                                                       []string{"drmserver_fuzzer"},

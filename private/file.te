@@ -290,3 +290,9 @@ type uid_allowlist_policy, file_type;
 
 # /sys/module/binder/parameters/impl
 type sysfs_binder_impl, fs_type, sysfs_type;
+
+# /data/misc/adblock - rule source snapshots, state and the daemon socket.
+type adblockd_data_file, file_type, data_file_type, core_data_file_type;
+
+# /dev/socket/adblockd - control channel of the ad-blocking daemon.
+type adblockd_socket, file_type, coredomain_socket;
