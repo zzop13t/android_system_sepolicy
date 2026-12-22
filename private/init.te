@@ -842,7 +842,11 @@ neverallow init { file_type fs_type }:file execute_no_trans;
 # of LD_PRELOAD via APEXes is a layering violation, and inappropriately loads
 # code into a process which wasn't expecting that code, with potentially
 # unexpected side effects. (b/140789528)
-neverallow init *:process noatsecure;
+# Abyss/OMK: narrow exception for the init -> keystore transition. The OMK
+# injector shim is loaded into keystore2 via LD_PRELOAD; SELinux forces
+# AT_SECURE=1 on a domain transition unless process:noatsecure is granted,
+# and bionic drops LD_PRELOAD when AT_SECURE is set. Only keystore is exempted.
+neverallow init { domain -keystore }:process noatsecure;
 
 # init can never add binder services
 neverallow init service_manager_type:service_manager { add find };
