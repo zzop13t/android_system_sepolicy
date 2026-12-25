@@ -1722,6 +1722,10 @@ neverallow {
 
 # Limit ability to ptrace or read sensitive /proc/pid files of processes
 # with other UIDs to these allowlisted domains.
+# keystore is allowlisted for OMK: omk-keymint starts as root in the keystore
+# domain only long enough to fork its privileged helper and drop to the
+# keystore uid; that helper needs CAP_SYS_PTRACE to verify the identity of
+# isolated callers through /proc. keystore2 itself has no root credentials.
 neverallow {
   domain
   -vold
@@ -1732,6 +1736,7 @@ neverallow {
   userdebug_or_eng(`-simpleperf_boot')
   -storaged
   -system_server
+  -keystore
 } self:global_capability_class_set sys_ptrace;
 
 # Limit ability to generate hardware unique device ID attestations to priv_app_alls
@@ -2062,6 +2067,7 @@ define(`dac_override_allowed', `{
   dumpstate
   init
   installd
+  keystore # OMK omk-keymint root phase accesses keystore-uid-owned OMK data
   userdebug_or_eng(`llkd')
   lmkd
   migrate_legacy_obb_data
