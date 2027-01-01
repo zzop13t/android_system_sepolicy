@@ -296,3 +296,6 @@ type adblockd_data_file, file_type, data_file_type, core_data_file_type;
 
 # /dev/socket/adblockd - control channel of the ad-blocking daemon.
 type adblockd_socket, file_type, coredomain_socket;
+
+# /dev/socket/extrakeyd - control channel of the extra key command daemon.
+type extrakeyd_socket, file_type, coredomain_socket;

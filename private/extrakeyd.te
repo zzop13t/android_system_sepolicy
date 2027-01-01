@@ -1,0 +1,30 @@
+# Copyright (C) 2026 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# extrakeyd runs the shell commands configured for the extra (ASSIST) key.
+# It runs as uid/gid shell inside the `shell` domain (see the seclabel in
+# extrakeyd.rc), so the /system/bin/sh children it executes behave exactly
+# like an adb shell session without any root/su dependency. domain.te only
+# permits adbd/init/runas/zygote to transition into shell, which is why the
+# daemon is started directly in the shell domain instead of a new domain.
+
+type extrakeyd_exec, system_file_type, exec_type, file_type;
+
+# init starts the service with `seclabel u:r:shell:s0`.
+allow init extrakeyd_exec:file { getattr open read execute map };
+allow shell extrakeyd_exec:file { getattr open read execute map entrypoint };
+
+# Control socket created by init and handed over as an fd.
+allow shell extrakeyd_socket:sock_file write;
+allow shell extrakeyd_socket:unix_stream_socket { listen accept read write };

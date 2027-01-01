@@ -190,6 +190,7 @@
 /dev/socket/does_not_exist                                        socket_device
 /dev/socket/adbd                                                  adbd_socket
 /dev/socket/adblockd                                             adblockd_socket
+/dev/socket/extrakeyd                                             extrakeyd_socket
 /dev/socket/aconfigd_mainline                                     aconfigd_mainline_socket
 /dev/socket/aconfigd_system                                       aconfigd_socket
 /dev/socket/dnsproxyd                                             dnsproxyd_socket
@@ -367,6 +368,7 @@
 /system/bin/vold                                                  vold_exec
 /system/bin/netd                                                  netd_exec
 /system/bin/adblockd                                             adblockd_exec
+/system/bin/extrakeyd                                             extrakeyd_exec
 /system/bin/audioserver                                           audioserver_exec
 /system/bin/mediadrmserver                                        mediadrmserver_exec
 /system/bin/mediaserver                                           mediaserver_exec

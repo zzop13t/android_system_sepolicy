@@ -1933,3 +1933,11 @@ add_service(system_server, adblock_service)
 # Peer check when the system service connects to the ad-blocking daemon's
 # control socket; the socket file rule alone is not enough.
 allow system_server adblockd:unix_stream_socket connectto;
+
+# Extra key command daemon: system_server dispatches the shell commands the
+# user configured for single click, double click and long press. The daemon
+# runs in the shell domain (see extrakeyd.rc / extrakeyd.te).
+allow system_server extrakeyd_socket:sock_file write;
+allow system_server extrakeyd_socket:unix_stream_socket connectto;
+# Peer check when connecting to the daemon's control socket.
+allow system_server shell:unix_stream_socket connectto;
